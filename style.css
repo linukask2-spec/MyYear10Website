@@ -1,30 +1,28 @@
-/* A simple css reset */
+/* ==========================================
+   BASE STYLING & CORE RESETS
+   ========================================== */
 body,
 html {
     margin: 0;
     padding: 0;
-    height: 100%;
-    /* Smooth scrolling */
-    scroll-behavior: smooth;
-    /* Clean, professional modern font stack */
+    scroll-behavior: smooth; /* Enables elegant scrolling movement */
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     box-sizing: border-box;
 }
 
-/* Ensure all elements inherit the border-box sizing */
 *, *::before, *::after {
     box-sizing: inherit;
 }
 
-/* reset for images to ensure they are 100% of the parent container width */
 img {
     width: 100%;
     display: block;
-    /* Smooth transition for hover zoom effect */
     transition: transform 0.4s ease;
 }
 
-/* The hero section styling- use your OWN Hero Image URL here */
+/* ==========================================
+   HERO BANNER
+   ========================================== */
 .hero {
     background-image: url('images/banner0.1.jpg');
     height: 25vh;
@@ -39,15 +37,12 @@ img {
     overflow: hidden;
 }
 
-/* BIG text styling for the hero section text */
 .hero-text {
     font-size: 4em;
     font-weight: bold;
-    /* Entrance animation when page loads */
     animation: floatIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Hero text slide-down keyframe animation */
 @keyframes floatIn {
     0% {
         opacity: 0;
@@ -59,7 +54,52 @@ img {
     }
 }
 
-/* nice big font on a banner style background */
+/* ==========================================
+   MATCHING GREEN CATEGORY MENU
+   ========================================== */
+.category-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.2em;
+    padding: 1.5em;
+    background-color: rgb(247, 247, 247);
+    border-bottom: 2px solid rgba(13, 59, 21, 0.08);
+    flex-wrap: wrap;
+    position: sticky; /* Menu stays fixed to top window edge when scrolling */
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    background-color: rgb(50, 133, 105); /* Matches original banner title background */
+    font-size: 1em;
+    font-weight: 600;
+    padding: 0.7em 1.5em;
+    border-radius: 2em;
+    box-shadow: 0 4px 10px rgba(13, 59, 21, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: rgb(14, 119, 77); /* Swaps seamlessly to deep green card background */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(13, 59, 21, 0.2);
+}
+
+.nav-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Adjusts scrolling position so section headings don't slide under the navigation bar */
+.topic {
+    scroll-margin-top: 85px; 
+}
+
+/* ==========================================
+   ORIGINAL BANNER AND CARD GRID LAYOUTS
+   ========================================== */
 .topic-title {
     color: rgb(247, 247, 247);
     font-size: 2em;
@@ -72,43 +112,35 @@ img {
     background-color: rgb(40, 115, 90);
 }
 
-/* Three column grid with a nice big gap */
 .topic-content {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2em; /* Reduced from 6em to avoid layout breaking on standard screens */
-    /* bring the whole section in off the sides of the page */
-    width: 80%; /* Adjusted width from 70% to allow proper breathing room for grid columns */
-    /* top margin of 3em and center right/left */
+    gap: 2em;
+    width: 80%;
     margin: 3em auto;
 }
 
-/* Styling for the individual topic cards rounded edges background color and a drop shadow */
 .topic-card {
-    background-color: rgba(14, 119, 77, 0.85); /* Increased opacity from 0.486 to make white text professional and readable */
+    background-color: rgba(14, 119, 77, 0.85);
     color: rgb(255, 255, 255);
     padding: 1.5em;
     border-radius: 0.5em;
-    box-shadow: 0 10px 20px rgba(13, 59, 21, 0.15); /* Cleaned up shadow for a modern depth effect */
-    /* Smooth movement and shadow transitions */
+    box-shadow: 0 10px 20px rgba(13, 59, 21, 0.15);
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
     overflow: hidden; 
     cursor: pointer;
 }
 
-/* Hover effects for the topic cards */
 .topic-card:hover {
     transform: translateY(-8px); 
     box-shadow: 0 15px 30px rgba(13, 59, 21, 0.25); 
     background-color: rgba(14, 119, 77, 0.95);
 }
 
-/* Zoom image slightly when card is hovered */
 .topic-card:hover img {
     transform: scale(1.04);
 }
 
-/* Styling for the topic card titles */
 .topic-card-text {
     font-size: 1.5em;
     margin: 0.5em 0;
@@ -116,31 +148,30 @@ img {
     transition: color 0.3s ease;
 }
 
-.topic-card:hover .topic-card-text {
-    color: #ffffff;
-}
-
-/* Hidden card description by default */
+/* ==========================================
+   TOGGLE DESCRIPTION EXTENSION
+   ========================================== */
 .topic-card-description {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
     margin: 0;
     font-size: 0.95em;
-    line-height: 1.5; /* Added line-height for cleaner text legibility */
+    line-height: 1.5;
     text-align: center;
     color: #e0f2fe;
     transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.3s ease;
 }
 
-/* Description revealed when clicked */
 .topic-card.active .topic-card-description {
-    max-height: 200px; /* Increased from 120px to prevent text clipping if description is long */
+    max-height: 200px;
     opacity: 1;
     margin-top: 0.8em;
 }
 
-/* Styling for a footer section to take a bit of space at the bottom of the page */
+/* ==========================================
+   FOOTER SECTION
+   ========================================== */
 .footer {
     background-color: rgb(7, 6, 6);
     color: rgb(114, 111, 111);
