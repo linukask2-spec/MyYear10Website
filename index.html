@@ -11,11 +11,18 @@
 </head>
 <body>
 
+    <div class="theme-switch-container">
+        <span class="switch-label" id="switch-label">🌙 Dark Mode</span>
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+            <span class="slider round"></span>
+        </label>
+    </div>
+
     <section class="hero">
         <div class="hero-text">Linuka's Showcase Website</div>
     </section>
 
-    <!-- Category Navigation Section -->
     <nav class="category-nav">
         <a href="#image-editing" class="nav-btn">Image Editing</a>
         <a href="#python" class="nav-btn">Python Coding</a>
@@ -128,11 +135,11 @@
                 <p class="topic-card-description">Starting the animation journey with zero clue.</p>
             </div>
             <div class="topic-card" onclick="toggleDescription(this)">
-                <img src="images/Posing.PNG" alt="Screenshot of a pose">
+                <img src="images/Posing.PNG" alt="Screenshot of me playing around with different poses">
                 <h2 class="topic-card-text">Posing</h2>
                 <p class="topic-card-description">A screenshot of me playing around with different poses.</p>
             </div>
-            <div class="topic-card"  onclick="toggleDescription(this)">
+            <div class="topic-card" onclick="toggleDescription(this)">
                 <video width="320" height="240" controls>
                     <source src="images/movie0001-0042.mp4" type="video/mp4">
                 </video>
@@ -172,6 +179,19 @@
     <script>
         function toggleDescription(card) {
             card.classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            const checkbox = document.getElementById('theme-toggle');
+            const label = document.getElementById('switch-label');
+            
+            if (checkbox.checked) {
+                document.body.classList.add('dark-mode');
+                label.innerText = '☀️ Light Mode';
+            } else {
+                document.body.classList.remove('dark-mode');
+                label.innerText = '🌙 Dark Mode';
+            }
         }
     </script>
 </body>

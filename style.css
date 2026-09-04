@@ -8,6 +8,7 @@ html {
     scroll-behavior: smooth; /* Enables elegant scrolling movement */
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 *, *::before, *::after {
@@ -31,7 +32,7 @@ img {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: rgb(8, 68, 58);
+    color: rgba(8, 68, 43, 0.89);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -55,19 +56,21 @@ img {
 }
 
 /* ==========================================
-   MATCHING GREEN CATEGORY MENU
+   MATCHING GREEN CATEGORY MENU & SWITCH
    ========================================== */
 .category-nav {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 1.2em;
     padding: 1.5em;
     background-color: rgb(247, 247, 247);
-    border-bottom: 2px solid rgba(13, 59, 21, 0.08);
+    border-bottom: 2px solid rgba(13, 59, 51, 0.08);
     flex-wrap: wrap;
     position: sticky; /* Menu stays fixed to top window edge when scrolling */
     top: 0;
     z-index: 1000;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .nav-btn {
@@ -90,6 +93,71 @@ img {
 
 .nav-btn:active {
     transform: translateY(-1px);
+}
+
+/* Switch UI Component */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(50, 133, 105, 0.15);
+    padding: 0.4em 0.8em;
+    border-radius: 2em;
+    margin-left: auto; /* Pushes switch to far right of navigation bar */
+}
+
+.switch-label {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: rgb(8, 68, 58);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgb(180, 205, 195);
+    transition: 0.3s ease;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s ease;
+}
+
+input:checked + .slider {
+    background-color: rgb(50, 133, 105);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.slider.round {
+    border-radius: 22px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
 }
 
 /* Adjusts scrolling position so section headings don't slide under the navigation bar */
@@ -177,4 +245,52 @@ img {
     color: rgb(114, 111, 111);
     text-align: right;
     padding: 3em 3em;
+}
+
+/* ==========================================
+   DARK MODE OVERRIDES
+   ========================================== */
+body.dark-mode {
+    background-color: #111114;
+    color: #e0e0e0;
+}
+
+body.dark-mode .category-nav {
+    background-color: #1a2320;
+    border-bottom-color: rgba(50, 133, 105, 0.2);
+}
+
+body.dark-mode .switch-label {
+    color: #a3e6cb;
+}
+
+body.dark-mode .nav-btn {
+    background-color: #1f3d32;
+}
+
+body.dark-mode .nav-btn:hover {
+    background-color: rgb(50, 133, 105);
+}
+
+body.dark-mode .topic-title {
+    background-color: #1b4738;
+}
+
+body.dark-mode .topic-card {
+    background-color: #17362b;
+}
+
+body.dark-mode .topic-card:hover {
+    background-color: #1f4739;
+}
+
+body.dark-mode .footer {
+    background-color: #3f4140;
+}
+
+/* GREEN UNDERGLOW ON HOVER */
+.topic-card:hover img,
+.topic-card:hover video {
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px rgba(10, 250, 178, 0.6), 0 0 15px hsla(177, 97%, 44%, 0.8);
 }
